@@ -68,12 +68,14 @@ function GoalRuler({ goal }: { goal: Goal }) {
   const whole = Math.max(goal.price || 0, target);
   const pct = (v: number) => `${(Math.min(v, whole) / whole) * 100}%`;
   const done = saved >= target;
+  // Floored so it never reads 100% before the down payment is really there.
+  const reached = Math.floor((Math.min(saved, target) / target) * 100);
   return (
     <div
       className={styles.ruler}
       style={{ "--entrada": pct(target), "--fill": pct(Math.min(saved, target)) } as React.CSSProperties}
       role="img"
-      aria-label={`Juntamos ${formatBRL(saved)} de ${formatBRL(target)} de entrada${goal.price ? `, num imóvel de até ${formatBRL(goal.price)}` : ""}`}
+      aria-label={`Juntamos ${formatBRL(saved)} de ${formatBRL(target)} de entrada (${reached}%)${goal.price ? `, num imóvel de até ${formatBRL(goal.price)}` : ""}`}
     >
       <div className={styles.line}>
         <span className={styles.entrada} />
@@ -95,7 +97,7 @@ function GoalRuler({ goal }: { goal: Goal }) {
           </span>
         )}
       </div>
-      <p className={styles.say}>{done ? `Entrada garantida: ${formatBRL(target)}!` : `Faltam ${formatBRL(target - saved)} pra entrada.`}</p>
+      <p className={styles.say}>{done ? `Entrada garantida: ${formatBRL(target)}!` : `${reached}% da entrada. Faltam ${formatBRL(target - saved)}.`}</p>
     </div>
   );
 }

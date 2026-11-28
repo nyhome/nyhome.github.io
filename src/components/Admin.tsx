@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import type { User } from "firebase/auth";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Button } from "@astryxdesign/core/Button";
@@ -59,7 +60,7 @@ function Panel({ user }: { user: User }) {
       <header className={styles.head}>
         <h1 className={styles.title}>Painel</h1>
         <span className={styles.who}>
-          {user.email} · <button type="button" className={styles.link} onClick={() => logOut()}>sair</button>
+          <Link href="/" className={styles.link}>ver o site</Link> · {user.email} · <button type="button" className={styles.link} onClick={() => logOut()}>sair</button>
         </span>
       </header>
       <TabList value={tab} onChange={setTab}>
