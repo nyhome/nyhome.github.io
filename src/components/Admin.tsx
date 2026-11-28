@@ -228,7 +228,23 @@ function Gifts() {
               <h2 className={styles.laneName}>
                 Disponíveis <span>{open.length}</span>
               </h2>
-              <ul className={styles.items}>{open.map((g) => item(g))}</ul>
+              <ul className={styles.items}>
+                {open.map((g) =>
+                  item(
+                    g,
+                    undefined,
+                    unitsLeft(g) > 0 && (
+                      <Button
+                        label={unitsLeft(g) > 1 ? "Compramos 1" : "Comprado por nós"}
+                        variant="secondary"
+                        size="sm"
+                        isDisabled={busy === g.id}
+                        onClick={() => run(g.id, () => boughtByUs(g, 1))}
+                      />
+                    ),
+                  ),
+                )}
+              </ul>
             </div>
           )}
           {done.length > 0 && (
